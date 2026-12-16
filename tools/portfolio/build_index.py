@@ -34,7 +34,7 @@ APPS = [
  ("AI chat sessions report", "One interactive HTML report of all AI chat sessions stored locally by kiro-cli and other tools, across their different storage formats.",
   "Python · SQLite · JSONL", "icon:chat", None, G+"kiro-self-reporting#readme", G+"kiro-self-reporting"),
  ("AI Platform", "Modular, extensible AI / DS / ML platform: traditional and modern AI, NLP, OCR, ML, DL, LLM, GenAI, agents.",
-  "Python · architecture", "icon:layers", None, G+"ai_platform#readme", G+"ai_platform"),
+  "Python · architecture", "icon:layers", P+"ai_platform/", G+"ai_platform#readme", G+"ai_platform"),
  ("OCR Platform", "Cross-platform OCR application (work in progress).", "Flutter · Dart", "icon:scan", None, None, T+"ocr_platform"),
  ("OTA App Test", "Over-the-air update test application.", "C++ · Flutter", "icon:update", None, P+"test_ota_app/", G+"test_ota_app"),
 ]

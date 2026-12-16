@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Platform - demo</title><meta name="description" content="Static demo of ai_platform: runnable scenarios with their real output and screenshots.">
+<style>
+:root{--bg:#0f1216;--fg:#e8eaed;--muted:#a9b2bc;--accent:#7cc4ff;--accent2:#b39dff;--card:rgba(255,255,255,.045);--code:#161b22;--line:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#1d2127;--muted:#4f5862;--accent:#0b5cad;--accent2:#6a3fc8;--card:#fff;--code:#eef1f5;--line:rgba(0,0,0,.14)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:2.5rem 1.25rem 4rem}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.4rem .8rem;z-index:9}
+h1{font-size:clamp(2rem,5vw,2.8rem);margin:.2rem 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:2.6rem 0 .6rem;font-size:1.5rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.lead{color:var(--muted);font-size:1.08rem;max-width:46rem}.top a{margin-right:1rem}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1.2rem;margin:1.5rem 0}
+nav.toc h2{font-size:1.1rem;margin:0 0 .4rem;border:0}nav.toc ul{margin:.2rem 0;padding-left:1.2rem;columns:2}nav.toc li{break-inside:avoid;margin:.1rem 0}
+nav.toc ul ul{columns:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}
+.card h3{margin:0 0 .4rem;font-size:1.2rem}.card p{margin:.4rem 0;color:var(--muted)}
+pre{background:var(--code);border-radius:8px;padding:.7rem .9rem;overflow-x:auto;font:13.5px/1.45 ui-monospace,Consolas,monospace;margin:.5rem 0}
+.out{border-left:4px solid var(--accent2)}.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:.6rem 0 0}
+figure{margin:.8rem 0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}figcaption{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}@media(max-width:640px){nav.toc ul{columns:1}}
+</style></head><body><a class="skip" href="#content">Skip to content</a>
+<main><header><p class="top"><a href="https://neuroanimal.github.io/">&larr; Portfolio</a><a href="https://github.com/neuroanimal/ai_platform">Source on GitHub</a></p>
+<h1>AI Platform</h1>
+<p class="lead">An all-purpose AI platform in Python: classical machine learning, deep learning, NLP, OCR, LLM adapters, RAG, vector databases, agent frameworks, evaluation, speech and charts, all behind small adapter contracts. Layers are strictly separated and every optional library is imported lazily.</p>
+<p class="lead">This page is static. Each card shows the code and the output it really printed when it was run (no paid API was called); screenshots come from the Streamlit app, the REST docs and the repository's HTML reports. Interactive versions will follow.</p></header>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ul><li><a href="#classic-machine-learning">Classic machine learning</a><ul><li><a href="#supervised-learning-and-model-selection">Supervised learning and model selection</a></li><li><a href="#unsupervised-learning-and-dimension-reduction">Unsupervised learning and dimension reduction</a></li><li><a href="#anomaly-detection">Anomaly detection</a></li><li><a href="#time-series">Time series</a></li><li><a href="#automl">AutoML</a></li></ul></li><li><a href="#search-evolution-learning-from-reward-generation">Search, evolution, learning from reward, generation</a><ul><li><a href="#genetic-algorithm">Genetic algorithm</a></li><li><a href="#reinforcement-learning">Reinforcement learning</a></li><li><a href="#diffusion-vectors">Diffusion (vectors)</a></li><li><a href="#diffusion-images">Diffusion (images)</a></li></ul></li><li><a href="#text">Text</a><ul><li><a href="#zero-shot-classification">Zero-shot classification</a></li><li><a href="#few-shot-classification">Few-shot classification</a></li><li><a href="#translation">Translation</a></li><li><a href="#keywords">Keywords</a></li><li><a href="#linguistic-analysis">Linguistic analysis</a></li><li><a href="#pii-detection-and-anonymization">PII detection and anonymization</a></li><li><a href="#documents-to-markdown">Documents to Markdown</a></li></ul></li><li><a href="#images-and-ocr">Images and OCR</a><ul><li><a href="#ocr">OCR</a></li><li><a href="#handwriting-htr">Handwriting (HTR)</a></li><li><a href="#cnn">CNN</a></li><li><a href="#transfer-learning">Transfer learning</a></li><li><a href="#clip">CLIP</a></li><li><a href="#lora-fine-tuning">LoRA fine-tuning</a></li></ul></li><li><a href="#knowledge">Knowledge</a><ul><li><a href="#knowledge-graph">Knowledge graph</a></li><li><a href="#rules-and-inference">Rules and inference</a></li><li><a href="#ontology-with-a-reasoner">Ontology with a reasoner</a></li></ul></li><li><a href="#llms-agents-rag-vector-databases-evaluation">LLMs, agents, RAG, vector databases, evaluation</a><ul><li><a href="#llm-adapter">LLM adapter</a></li><li><a href="#typed-answers-structured-output">Typed answers (structured output)</a></li><li><a href="#agent-framework">Agent framework</a></li><li><a href="#rag">RAG</a></li><li><a href="#vector-database">Vector database</a></li><li><a href="#evaluation">Evaluation</a></li></ul></li><li><a href="#data-frames-charts-latex">Data frames, charts, LaTeX</a><ul><li><a href="#data-frames">Data frames</a></li><li><a href="#charts">Charts</a></li><li><a href="#latex-graphics">LaTeX graphics</a></li></ul></li><li><a href="#access-points">Access points</a><ul><li><a href="#cli">CLI</a></li><li><a href="#rest-api">REST API</a></li><li><a href="#mcp-server">MCP server</a></li><li><a href="#streamlit-app">Streamlit app</a></li></ul></li><li><a href="#reports">Reports</a></li></ul></nav>
+<div id="content"><section aria-labelledby="classic-machine-learning"><h2 id="classic-machine-learning">Classic machine learning</h2><article class="card" aria-labelledby="supervised-learning-and-model-selection"><h3 id="supervised-learning-and-model-selection">Supervised learning and model selection</h3><p>scikit-learn only.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import SupervisedLearning
+from ai_platform.backend.service_layer.ai_algorithms.supervised import cross_validate_model, grid_search
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(200, 4)); y = (X[:, 0] + X[:, 1] &gt; 0).astype(int)
+fit = SupervisedLearning().svm(X, y)                         # SupervisedResult(model, train_score, ...)
+print(&quot;train score:&quot;, round(fit.train_score, 2))
+print(&quot;5-fold CV:&quot;, round(cross_validate_model(fit.model, X, y, n_splits=5, random_state=0).mean[&quot;score&quot;], 2))
+best = grid_search(SupervisedLearning().svm(X, y).model[-1], {&quot;C&quot;: [0.1, 1, 10]}, X, y, random_state=0)
+print(&quot;best params:&quot;, best.best_params, round(best.best_score, 2))</code></pre><p class="lbl">Output</p><pre class="out"><code>train score: 0.98
+5-fold CV: 0.94
+best params: {&#x27;C&#x27;: 10} 0.95</code></pre></article><article class="card" aria-labelledby="unsupervised-learning-and-dimension-reduction"><h3 id="unsupervised-learning-and-dimension-reduction">Unsupervised learning and dimension reduction</h3><p>Also DBSCAN, hierarchical, ICA, SVD, t-SNE, UMAP, autoencoder.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import UnsupervisedLearning
+
+X = np.vstack([np.random.default_rng(1).normal(c, 0.3, (50, 5)) for c in (0, 3, 6)])
+ul = UnsupervisedLearning()
+print(&quot;clusters:&quot;, np.bincount(ul.kmeans(X, n_clusters=3).labels))
+pca = ul.pca(X, n_components=2)
+print(&quot;PCA shape:&quot;, pca.transformed_data.shape, &quot;explained:&quot;, pca.explained_variance.round(2))</code></pre><p class="lbl">Output</p><pre class="out"><code>clusters: [50 50 50]
+PCA shape: (150, 2) explained: [0.99 0.  ]</code></pre></article><article class="card" aria-labelledby="anomaly-detection"><h3 id="anomaly-detection">Anomaly detection</h3><p>Also one-class SVM, control charts, change points, PyOD.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import AnomalyDetection
+
+x = np.random.default_rng(0).normal(size=(300, 2)); x[:3] += 8   # three planted outliers
+res = AnomalyDetection().isolation_forest(x, contamination=0.01)
+print(&quot;scores:&quot;, res.anomaly_scores.shape, &quot;flagged:&quot;, int(np.sum(res.anomalies)))</code></pre><p class="lbl">Output</p><pre class="out"><code>scores: (300,) flagged: 3</code></pre></article><article class="card" aria-labelledby="time-series"><h3 id="time-series">Time series</h3><p>Also SARIMA, Prophet, LSTM, temporal transformer.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import TimeSeriesForecasting
+
+t = np.arange(120)
+y = 10 + 0.1 * t + np.sin(t / 6) + np.random.default_rng(0).normal(0, 0.1, 120)
+fc = TimeSeriesForecasting().arima(y, order=(2, 1, 1), steps=5)
+print(&quot;next 5:&quot;, fc.predictions.round(2))</code></pre><p class="lbl">Output</p><pre class="out"><code>next 5: [23.07 23.28 23.49 23.69 23.88]</code></pre></article><article class="card" aria-labelledby="automl"><h3 id="automl">AutoML</h3><p>Backends found on this machine are listed first; the scenario uses the scikit-learn fallback so it needs nothing else.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms.automl import AutoML, available_backends
+
+print(&quot;backends:&quot;, available_backends())
+X = np.random.default_rng(0).normal(size=(200, 4)); y = (X[:, 0] &gt; 0).astype(int)
+res = AutoML(backend=&quot;sklearn&quot;).fit(X, y, time_budget_s=10)
+print(res.best_model, [(e.model, round(e.score, 2)) for e in res.leaderboard[:3]])</code></pre><p class="lbl">Output</p><pre class="out"><code>backends: [&#x27;flaml&#x27;, &#x27;mljar&#x27;, &#x27;h2o&#x27;, &#x27;sklearn&#x27;]
+decision_tree [(&#x27;decision_tree&#x27;, 1.0), (&#x27;random_forest&#x27;, 1.0), (&#x27;gradient_boosting&#x27;, 1.0)]</code></pre></article></section><section aria-labelledby="search-evolution-learning-from-reward-generation"><h2 id="search-evolution-learning-from-reward-generation">Search, evolution, learning from reward, generation</h2><article class="card" aria-labelledby="genetic-algorithm"><h3 id="genetic-algorithm">Genetic algorithm</h3><p>Real-valued or bit-string individuals (DEAP).</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import GeneticAlgorithm
+
+ga = GeneticAlgorithm(lambda v: sum(x * x for x in v), bounds=[(-5, 5)] * 3,
+                      generations=40, seed=1)             # minimise the sphere function
+res = ga.run()
+print(&quot;best:&quot;, [round(v, 3) for v in res.best], &quot;fitness:&quot;, round(res.best_fitness, 5))</code></pre><p class="lbl">Output</p><pre class="out"><code>best: [-0.003, -0.002, -0.032] fitness: 0.00104</code></pre></article><article class="card" aria-labelledby="reinforcement-learning"><h3 id="reinforcement-learning">Reinforcement learning</h3><p>Tabular Q-learning on a Gymnasium environment; <code>DeepRLAgent</code> wraps Stable-Baselines3.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import QLearningAgent
+
+agent = QLearningAgent(&quot;FrozenLake-v1&quot;, is_slippery=False, seed=0)
+agent.train(episodes=1000)
+print(&quot;mean return (greedy), std:&quot;, agent.evaluate(episodes=20))</code></pre><p class="lbl">Output</p><pre class="out"><code>mean return (greedy), std: (1.0, 0.0)</code></pre></article><article class="card" aria-labelledby="diffusion-vectors"><h3 id="diffusion-vectors">Diffusion (vectors)</h3><p>A small DDPM trained from scratch; needs PyTorch.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import ToyDDPM
+
+data = np.random.default_rng(0).normal([2, -2], 0.3, size=(500, 2))
+ddpm = ToyDDPM(n_steps=50, epochs=300, seed=0).fit(data)
+s = ddpm.sample(200, seed=1)
+print(&quot;samples&quot;, s.shape, &quot;mean ~&quot;, s.mean(axis=0).round(1))</code></pre><p class="lbl">Output</p><pre class="out"><code>samples (200, 2) mean ~ [ 2. -2.]</code></pre></article><article class="card" aria-labelledby="diffusion-images"><h3 id="diffusion-images">Diffusion (images)</h3><p>Text to image through diffusers. The model here is a tiny random test pipeline, so the picture is noise; the default is <code>stabilityai/sd-turbo</code>, which downloads several GB on first use, so check its size first.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import DiffusionImageGenerator
+
+# tiny random test pipeline (not a real model: the picture is noise); default is sd-turbo
+gen = DiffusionImageGenerator(model=&quot;hf-internal-testing/tiny-stable-diffusion-torch&quot;)
+img = gen.generate(&quot;a red apple&quot;, steps=2, seed=0)[0]
+print(type(img).__name__, img.size)</code></pre><p class="lbl">Output</p><pre class="out"><code>Image (128, 128)</code></pre></article></section><section aria-labelledby="text"><h2 id="text">Text</h2><article class="card" aria-labelledby="zero-shot-classification"><h3 id="zero-shot-classification">Zero-shot classification</h3><p>Needs the model <code>paraphrase-multilingual-MiniLM-L12-v2</code> (458 MB in the Hugging Face cache here, downloaded once). Methods: <code>embedding</code>, <code>nli</code>, <code>llm</code>.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import ZeroShotClassifier
+
+zs = ZeroShotClassifier(method=&quot;embedding&quot;)      # also &quot;nli&quot; and &quot;llm&quot;
+for r in zs.classify([&quot;Bank centralny podniósł stopy procentowe.&quot;, &quot;Drużyna wygrała mecz 3:1.&quot;],
+                     labels=[&quot;ekonomia&quot;, &quot;sport&quot;, &quot;polityka&quot;]):
+    print(r.label, round(max(r.scores), 2))</code></pre><p class="lbl">Output</p><pre class="out"><code>ekonomia 0.86
+sport 0.99</code></pre></article><article class="card" aria-labelledby="few-shot-classification"><h3 id="few-shot-classification">Few-shot classification</h3><p>Same embedding model; <code>method=&quot;setfit&quot;</code> fine-tunes it contrastively.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import FewShotClassifier
+
+texts = [&quot;great film, loved it&quot;, &quot;wonderful acting&quot;, &quot;terrible plot&quot;, &quot;boring and awful&quot;]
+clf = FewShotClassifier(method=&quot;prototype&quot;).fit(texts, [&quot;pos&quot;, &quot;pos&quot;, &quot;neg&quot;, &quot;neg&quot;])
+print(clf.predict([&quot;what a lovely movie&quot;, &quot;an awful waste of time&quot;]))
+print(clf.classes_, clf.predict_proba([&quot;what a lovely movie&quot;]).round(2))   # one column per class</code></pre><p class="lbl">Output</p><pre class="out"><code>[&#x27;pos&#x27;, &#x27;neg&#x27;]
+[&#x27;neg&#x27;, &#x27;pos&#x27;] [[0. 1.]]</code></pre></article><article class="card" aria-labelledby="translation"><h3 id="translation">Translation</h3><p>Marian models, one per language pair (the pair <code>pl</code> to <code>en</code> takes 593 MB in the cache here).</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import Translator
+
+print(Translator().translate([&quot;Dzień dobry, jak się masz?&quot;], source=&quot;pl&quot;, target=&quot;en&quot;))</code></pre><p class="lbl">Output</p><pre class="out"><code>[&#x27;Good morning, how are you?&#x27;]</code></pre></article><article class="card" aria-labelledby="keywords"><h3 id="keywords">Keywords</h3><p>YAKE needs no model; <code>method=&quot;keybert&quot;</code> uses embeddings.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import TextMining
+
+text = &quot;Bank centralny podniósł stopy procentowe, bo inflacja w kraju wciąż rośnie.&quot;
+print([(k, round(s, 2)) for k, s in TextMining().keywords(text, method=&quot;yake&quot;, top_n=3)])</code></pre><p class="lbl">Output</p><pre class="out"><code>[(&#x27;Bank centralny&#x27;, 0.95), (&#x27;stopy procentowe&#x27;, 0.95), (&#x27;wciąż rośnie&#x27;, 0.95)]</code></pre><figure><img src="assets/st_keywords.png" alt="Streamlit page Keywords: a Polish sentence, method yake, and a table of extracted keywords with scores" loading="lazy"><figcaption>Streamlit app, page Keywords</figcaption></figure></article><article class="card" aria-labelledby="linguistic-analysis"><h3 id="linguistic-analysis">Linguistic analysis</h3><p>spaCy with a Polish model; Morfeusz is available as <code>morfeusz_analyze</code>.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import LinguisticAnalyzer
+
+a = LinguisticAnalyzer().spacy_analyze(&quot;Koty piją mleko.&quot;, language=&quot;pl&quot;)
+print([(t[&quot;text&quot;], t[&quot;lemma&quot;], t[&quot;pos&quot;]) for t in a.tokens])</code></pre><p class="lbl">Output</p><pre class="out"><code>[(&#x27;Koty&#x27;, &#x27;Kot&#x27;, &#x27;NOUN&#x27;), (&#x27;piją&#x27;, &#x27;pić&#x27;, &#x27;VERB&#x27;), (&#x27;mleko&#x27;, &#x27;mleko&#x27;, &#x27;NOUN&#x27;), (&#x27;.&#x27;, &#x27;.&#x27;, &#x27;PUNCT&#x27;)]</code></pre></article><article class="card" aria-labelledby="pii-detection-and-anonymization"><h3 id="pii-detection-and-anonymization">PII detection and anonymization</h3><p>Presidio with extra Polish recognizers (PESEL, NIP, phone). Note that a phone number can match two recognizers.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms.text.pii import PIIDetector
+
+d = PIIDetector()
+text = &quot;Write to jan.kowalski@example.com or call +48 601 234 567.&quot;
+print([(f.entity_type, text[f.start:f.end]) for f in d.detect(text, language=&quot;en&quot;)])
+print(d.anonymize(text, language=&quot;en&quot;))</code></pre><p class="lbl">Output</p><pre class="out"><code>[(&#x27;EMAIL_ADDRESS&#x27;, &#x27;jan.kowalski@example.com&#x27;), (&#x27;URL&#x27;, &#x27;example.com&#x27;), (&#x27;PL_PHONE_NUMBER&#x27;, &#x27;+48 601 234 567&#x27;), (&#x27;PHONE_NUMBER&#x27;, &#x27;+48 601 234 567&#x27;)]
+Write to &lt;EMAIL_ADDRESS&gt; or call &lt;PL_PHONE_NUMBER&gt;.</code></pre><figure><img src="assets/st_pii.png" alt="Streamlit page PII in detect mode, listing an e-mail address, a URL and two phone number findings with scores" loading="lazy"><figcaption>Streamlit app, page PII</figcaption></figure></article><article class="card" aria-labelledby="documents-to-markdown"><h3 id="documents-to-markdown">Documents to Markdown</h3><p>MarkItDown: PDF, DOCX, XLSX, PPTX, HTML and URLs.</p><p class="lbl">Code</p><pre><code>import tempfile, pathlib
+from ai_platform.backend.service_layer.ai_algorithms.text.documents import to_markdown
+
+p = pathlib.Path(tempfile.mkdtemp()) / &quot;page.html&quot;
+p.write_text(&quot;&lt;h1&gt;Title&lt;/h1&gt;&lt;p&gt;Hello &lt;b&gt;world&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;one&lt;/li&gt;&lt;li&gt;two&lt;/li&gt;&lt;/ul&gt;&quot;)
+print(to_markdown(p))</code></pre><p class="lbl">Output</p><pre class="out"><code># Title
+Hello **world**
+* one
+* two</code></pre></article></section><section aria-labelledby="images-and-ocr"><h2 id="images-and-ocr">Images and OCR</h2><article class="card" aria-labelledby="ocr"><h3 id="ocr">OCR</h3><p>Needs the <code>tesseract</code> program on PATH.</p><p class="lbl">Code</p><pre><code>from PIL import Image, ImageDraw, ImageFont
+from ai_platform.backend.service_layer.ai_algorithms import OCR
+
+img = Image.new(&quot;RGB&quot;, (500, 90), &quot;white&quot;)
+ImageDraw.Draw(img).text((10, 20), &quot;Hello OCR 2026&quot;, fill=&quot;black&quot;,
+                         font=ImageFont.load_default(size=40))
+res = OCR().recognize(img)                       # Tesseract by default
+print(repr(res.text.strip()))</code></pre><p class="lbl">Output</p><pre class="out"><code>&#x27;Hello OCR 2026&#x27;</code></pre></article><article class="card" aria-labelledby="handwriting-htr"><h3 id="handwriting-htr">Handwriting (HTR)</h3><p>TrOCR (471 MB in the cache here), one text line per call (<code>segment=True</code> finds the lines). Typed text is only a smoke test.</p><p class="lbl">Code</p><pre><code>from PIL import Image, ImageDraw, ImageFont
+from ai_platform.backend.service_layer.ai_algorithms import OCR
+
+# One text line in, TrOCR out. Use a scanned handwritten line; htr_model=&quot;polish&quot; selects
+# the Polish model. Typed text, as here, is only a smoke test: the text is not meaningful.
+img = Image.new(&quot;RGB&quot;, (500, 90), &quot;white&quot;)
+ImageDraw.Draw(img).text((10, 20), &quot;hello world&quot;, fill=&quot;black&quot;, font=ImageFont.load_default(size=40))
+res = OCR().recognize_handwriting(img)
+print(type(res).__name__, res.engine, isinstance(res.text, str))</code></pre><p class="lbl">Output</p><pre class="out"><code>OCRResult trocr:microsoft/trocr-small-handwritten True</code></pre></article><article class="card" aria-labelledby="cnn"><h3 id="cnn">CNN</h3><p>A small PyTorch CNN with a scikit-learn style <code>fit</code> / <code>predict</code>.</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import CNNClassifier
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(120, 1, 12, 12)).astype(&quot;float32&quot;)
+y = (np.arange(120) % 2); X[y == 1, :, :6, :] += 2.0       # class 1: bright top half
+clf = CNNClassifier(epochs=15, seed=0).fit(X, y)
+print(&quot;accuracy:&quot;, round(clf.score(X, y), 2))</code></pre><p class="lbl">Output</p><pre class="out"><code>accuracy: 1.0</code></pre></article><article class="card" aria-labelledby="transfer-learning"><h3 id="transfer-learning">Transfer learning</h3><p>A timm ResNet-18 backbone with a logistic head; the backbone is cached after the first run (90 MB in the cache here).</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import TransferLearningClassifier
+
+rng = np.random.default_rng(0)
+imgs = [np.full((64, 64, 3), c, np.uint8) + rng.integers(0, 20, (64, 64, 3), dtype=np.uint8)
+        for c in [20] * 6 + [200] * 6]                        # dark vs bright
+y = [0] * 6 + [1] * 6
+clf = TransferLearningClassifier().fit(imgs, y)               # timm resnet18 features + logistic head
+print(clf.predict(imgs[:2] + imgs[-2:]))</code></pre><p class="lbl">Output</p><pre class="out"><code>[0 0 1 1]</code></pre></article><article class="card" aria-labelledby="clip"><h3 id="clip">CLIP</h3><p>Zero-shot image classification and text-to-image search (1.2 GB in the cache here).</p><p class="lbl">Code</p><pre><code>import numpy as np
+from ai_platform.backend.service_layer.ai_algorithms import CLIPEncoder
+
+red = np.zeros((64, 64, 3), np.uint8); red[..., 0] = 255
+blue = np.zeros((64, 64, 3), np.uint8); blue[..., 2] = 255
+clip = CLIPEncoder()
+print(clip.classify([red, blue], [&quot;a red square&quot;, &quot;a blue square&quot;]))
+print(clip.search(&quot;a blue square&quot;, [red, blue], top_k=1))</code></pre><p class="lbl">Output</p><pre class="out"><code>CLIPClassification(labels=[&#x27;a red square&#x27;, &#x27;a blue square&#x27;], predictions=[&#x27;a red square&#x27;, &#x27;a blue square&#x27;], probabilities=array([[0.99204904, 0.00795101],
+       [0.00980533, 0.9901946 ]], dtype=float32))
+[CLIPSearchHit(index=1, score=0.3074566125869751)]</code></pre></article><article class="card" aria-labelledby="lora-fine-tuning"><h3 id="lora-fine-tuning">LoRA fine-tuning</h3><p>Only the adapters and the head train; the base model is the multilingual MiniLM above.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import LoRATextClassifier
+
+texts = [&quot;wspaniały film&quot;, &quot;świetna gra aktorska&quot;, &quot;okropny scenariusz&quot;, &quot;nudne i złe&quot;] * 3
+labels = [&quot;pos&quot;, &quot;pos&quot;, &quot;neg&quot;, &quot;neg&quot;] * 3
+clf = LoRATextClassifier(epochs=15, lr=1e-3).fit(texts, labels)  # only adapters + head train
+print(clf.predict([&quot;wspaniała zabawa&quot;, &quot;okropna nuda&quot;]))</code></pre><p class="lbl">Output</p><pre class="out"><code>[&#x27;pos&#x27; &#x27;neg&#x27;]</code></pre></article></section><section aria-labelledby="knowledge"><h2 id="knowledge">Knowledge</h2><article class="card" aria-labelledby="knowledge-graph"><h3 id="knowledge-graph">Knowledge graph</h3><p>rdflib; an Oxigraph backend and SPARQL <code>query</code> are available.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms import KnowledgeGraph
+
+kg = KnowledgeGraph()
+kg.add_triples([(&quot;Warsaw&quot;, &quot;capitalOf&quot;, &quot;Poland&quot;), (&quot;Poland&quot;, &quot;memberOf&quot;, &quot;EU&quot;)])
+print(kg.shortest_path(&quot;Warsaw&quot;, &quot;EU&quot;))
+print(kg.neighbours(&quot;Poland&quot;))</code></pre><p class="lbl">Output</p><pre class="out"><code>[&#x27;Warsaw&#x27;, &#x27;Poland&#x27;, &#x27;EU&#x27;]
+[(&#x27;out&#x27;, &#x27;memberOf&#x27;, &#x27;EU&#x27;), (&#x27;in&#x27;, &#x27;capitalOf&#x27;, &#x27;Warsaw&#x27;)]</code></pre></article><article class="card" aria-labelledby="rules-and-inference"><h3 id="rules-and-inference">Rules and inference</h3><p>A small forward-chaining knowledge base with <code>why</code> explanations.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms.knowledge import KnowledgeBase
+
+kb = KnowledgeBase()
+kb.tell(&quot;anna&quot;, &quot;parentOf&quot;, &quot;bob&quot;); kb.tell(&quot;bob&quot;, &quot;parentOf&quot;, &quot;carl&quot;)
+kb.add_rule([(&quot;?x&quot;, &quot;parentOf&quot;, &quot;?y&quot;), (&quot;?y&quot;, &quot;parentOf&quot;, &quot;?z&quot;)], (&quot;?x&quot;, &quot;grandparentOf&quot;, &quot;?z&quot;))
+kb.infer()
+print(kb.ask((&quot;?who&quot;, &quot;grandparentOf&quot;, &quot;carl&quot;)))</code></pre><p class="lbl">Output</p><pre class="out"><code>[{&#x27;?who&#x27;: &#x27;anna&#x27;}]</code></pre></article><article class="card" aria-labelledby="ontology-with-a-reasoner"><h3 id="ontology-with-a-reasoner">Ontology with a reasoner</h3><p>owlready2; the reasoner (HermiT) needs Java.</p><p class="lbl">Code</p><pre><code>from ai_platform.backend.service_layer.ai_algorithms.knowledge.ontology import Ontology
+
+onto = Ontology.create(&quot;http://example.org/zoo.owl&quot;)
+onto.add_class(&quot;Animal&quot;); onto.add_class(&quot;Dog&quot;, &quot;Animal&quot;); onto.add_class(&quot;Cat&quot;, &quot;Animal&quot;)
+onto.disjoint(&quot;Dog&quot;, &quot;Cat&quot;)
+onto.add_individual(&quot;rex&quot;, &quot;Dog&quot;)
+print(&quot;consistent:&quot;, onto.reason())                       # needs Java (HermiT)
+print(&quot;classes of rex:&quot;, onto.inferred_classes(&quot;rex&quot;))</code></pre><p class="lbl">Output</p><pre class="out"><code>consistent: True
+classes of rex: [&#x27;Dog&#x27;]</code></pre></article></section><section aria-labelledby="llms-agents-rag-vector-databases-evaluation"><h2 id="llms-agents-rag-vector-databases-evaluation">LLMs, agents, RAG, vector databases, evaluation</h2><article class="card" aria-labelledby="llm-adapter"><h3 id="llm-adapter">LLM adapter</h3><p>Needs a running Ollama (<code>ollama pull qwen2.5:0.5b</code>). The same <code>initialize</code> / <code>generate</code> contract serves OpenAI, Anthropic, Google, Mistral and the other adapters; hosted ones need their API key.</p><p class="lbl">Code</p><pre><code>from ai_platform.common.llm.ollama_adapter import OllamaAdapter
+
+llm = OllamaAdapter()
+llm.initialize({&quot;model&quot;: &quot;qwen2.5:0.5b&quot;, &quot;max_tokens&quot;: 16, &quot;temperature&quot;: 0})   # local Ollama
+print(repr(llm.generate(&quot;Say hello in one word.&quot;)))
+llm.shutdown()</code></pre><p class="lbl">Output</p><pre class="out"><code>&#x27;Hello.&#x27;</code></pre></article><article class="card" aria-labelledby="typed-answers-structured-output"><h3 id="typed-answers-structured-output">Typed answers (structured output)</h3><p>Pydantic model in, validated object out; re-asks the model when validation fails. Needs Ollama with <code>qwen2.5:1.5b</code>.</p><p class="lbl">Code</p><pre><code>from pydantic import BaseModel
+from ai_platform.common.llm.structured_output import structured_output
+
+class City(BaseModel):
+    name: str
+    country: str
+
+# Instructor over Ollama&#x27;s OpenAI-compatible endpoint; re-asks when validation fails
+city = structured_output(&quot;http://127.0.0.1:11434&quot;, &quot;qwen2.5:1.5b&quot;, City,
+                         &quot;Give the capital of Poland.&quot;, temperature=0)
+print(city)</code></pre><p class="lbl">Output</p><pre class="out"><code>name=&#x27;Warsaw&#x27; country=&#x27;Poland&#x27;</code></pre></article><article class="card" aria-labelledby="agent-framework"><h3 id="agent-framework">Agent framework</h3><p>One <code>execute</code> contract over LangChain, LangGraph, CrewAI, AutoGen, Haystack and others. Needs Ollama with <code>qwen2.5:1.5b</code>.</p><p class="lbl">Code</p><pre><code>from ai_platform.common.llm.ollama_adapter import OllamaAdapter
+from ai_platform.common.framework.langchain_adapter import LangChainAdapter
+
+llm = OllamaAdapter(); llm.initialize({&quot;model&quot;: &quot;qwen2.5:1.5b&quot;, &quot;max_tokens&quot;: 16, &quot;temperature&quot;: 0})
+agent = LangChainAdapter()          # also: langgraph, crewai, autogen, haystack, ...
+agent.initialize({&quot;prompt&quot;: &quot;Answer in one word: {q}&quot;, &quot;llm&quot;: llm})
+print(agent.execute({&quot;input&quot;: &quot;capital of Poland?&quot;})[&quot;output&quot;])</code></pre><p class="lbl">Output</p><pre class="out"><code>Warsaw</code></pre></article><article class="card" aria-labelledby="rag"><h3 id="rag">RAG</h3><p>The native stack here; LlamaIndex, LangChain, Haystack, DSPy, LightRAG, txtai and others share the contract. Without an LLM configured, <code>query</code> returns the retrieved sources.</p><p class="lbl">Code</p><pre><code>from ai_platform.common.rag.native_rag_adapter import NativeRAGAdapter
+
+rag = NativeRAGAdapter()            # also: llamaindex, langchain, haystack, txtai, lightrag, ...
+rag.initialize({&quot;top_k&quot;: 1})
+rag.ingest([{&quot;id&quot;: &quot;cpi&quot;, &quot;text&quot;: &quot;CPI inflation measures the change in consumer prices.&quot;},
+            {&quot;id&quot;: &quot;fx&quot;, &quot;text&quot;: &quot;The USD/PLN rate is the price of one dollar in zloty.&quot;}])
+print([(s[&quot;document_id&quot;], round(s[&quot;score&quot;], 2)) for s in rag.query(&quot;What does CPI measure?&quot;)[&quot;sources&quot;]])</code></pre><p class="lbl">Output</p><pre class="out"><code>[(&#x27;cpi&#x27;, 0.18)]</code></pre></article><article class="card" aria-labelledby="vector-database"><h3 id="vector-database">Vector database</h3><p>FAISS runs in-process; Qdrant, Weaviate, Milvus, pgvector and others need a server.</p><p class="lbl">Code</p><pre><code>from ai_platform.common.vectordb.faiss_adapter import FAISSAdapter
+
+db = FAISSAdapter()                 # in-process; also chromadb, qdrant, pgvector, lancedb, ...
+db.connect({&quot;dimension&quot;: 3, &quot;metric&quot;: &quot;cosine&quot;})
+db.insert([[1, 0, 0], [0, 1, 0], [0.7, 0.7, 0]], [{&quot;id&quot;: &quot;x&quot;}, {&quot;id&quot;: &quot;y&quot;}, {&quot;id&quot;: &quot;xy&quot;}])
+print([(r[&quot;id&quot;], round(r[&quot;score&quot;], 3)) for r in db.search([0.9, 0.1, 0], top_k=2)])</code></pre><p class="lbl">Output</p><pre class="out"><code>[(&#x27;x&#x27;, 0.994), (&#x27;xy&#x27;, 0.781)]</code></pre></article><article class="card" aria-labelledby="evaluation"><h3 id="evaluation">Evaluation</h3><p>Native metrics; RAGAS, DeepEval, MLflow, W&amp;B and others sit behind the same <code>evaluate</code>.</p><p class="lbl">Code</p><pre><code>from ai_platform.common.evaluation.native_evaluation_adapter import NativeEvaluationAdapter
+
+ev = NativeEvaluationAdapter(); ev.initialize({})
+res = ev.evaluate([&quot;17 times 23 is 391.&quot;, &quot;12%&quot;], [&quot;391&quot;, &quot;12%&quot;])
+print({k: round(v, 3) for k, v in res[&quot;metrics&quot;].items()})</code></pre><p class="lbl">Output</p><pre class="out"><code>{&#x27;exact_match&#x27;: 0.5, &#x27;contains&#x27;: 1.0, &#x27;token_f1&#x27;: 0.667, &#x27;rouge_l&#x27;: 0.667, &#x27;numeric_match&#x27;: 1.0}</code></pre></article></section><section aria-labelledby="data-frames-charts-latex"><h2 id="data-frames-charts-latex">Data frames, charts, LaTeX</h2><article class="card" aria-labelledby="data-frames"><h3 id="data-frames">Data frames</h3><p>Same calls over pandas, Polars, Dask, DuckDB, Ibis and PySpark.</p><p class="lbl">Code</p><pre><code>import pandas as pd
+from ai_platform.common.engine.df.pandas_adapter import PandasDataFrame  # also polars, dask, duckdb, ...
+
+df = PandasDataFrame()
+df.df = pd.DataFrame({&quot;city&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;], &quot;sales&quot;: [1, 2, 5]})
+print(df.group_agg([&quot;city&quot;], {&quot;sales&quot;: &quot;sum&quot;}))</code></pre><p class="lbl">Output</p><pre class="out"><code>  city  sales
+0    A      3
+1    B      5</code></pre></article><article class="card" aria-labelledby="charts"><h3 id="charts">Charts</h3><p>Plotly here; Altair, Bokeh, Matplotlib, Seaborn, plotnine and others share <code>plot</code> and <code>save</code>.</p><p class="lbl">Code</p><pre><code>import os, tempfile
+from ai_platform.common.visualization.plotly_adapter import PlotlyAdapter  # also matplotlib, altair, bokeh, ...
+
+chart = PlotlyAdapter(); chart.initialize({})
+chart.plot({&quot;x&quot;: [1, 2, 3], &quot;series&quot;: {&quot;a&quot;: [1, 4, 9]}}, &quot;line&quot;, title=&quot;Squares&quot;)
+target = os.path.join(tempfile.mkdtemp(), &quot;squares.html&quot;); chart.save(target)
+print(os.path.basename(target), os.path.getsize(target) &gt; 1000)</code></pre><p class="lbl">Output</p><pre class="out"><code>squares.html True</code></pre><figure><img src="assets/st_charts.png" alt="Streamlit page Charts drawing a line chart of five values with Altair" loading="lazy"><figcaption>Streamlit app, page Charts</figcaption></figure></article><article class="card" aria-labelledby="latex-graphics"><h3 id="latex-graphics">LaTeX graphics</h3><p>Rendering needs nothing. Compiling needs TeX Live with the <code>standalone</code> class: it is not installed in this venv&#x27;s TinyTeX, so the compile step is left as a comment and was not run.</p><p class="lbl">Code</p><pre><code>from ai_platform.common.latex.pgfplots_adapter import PGFPlotsAdapter
+
+tex = PGFPlotsAdapter(); tex.initialize({})
+source = tex.render(&quot;\\addplot {x^2};&quot;)        # a complete LaTeX document
+print(source.splitlines()[0], &quot;...&quot;, len(source), &quot;chars&quot;)
+# tex.compile(source, &quot;plot.pdf&quot;) runs latexmk: needs TeX Live with the &#x27;standalone&#x27; class</code></pre><p class="lbl">Output</p><pre class="out"><code>\documentclass[border=2pt]{standalone} ... 195 chars</code></pre></article></section><section aria-labelledby="access-points"><h2 id="access-points">Access points</h2><p>All of them call the same functions (<code>ai_algorithms/operations.py</code>), for local use on 127.0.0.1.</p><article class="card" aria-labelledby="cli"><h3 id="cli">CLI</h3><p class="lbl">Code</p><pre><code>python -m ai_platform.backend.ui_layer.cli.ai_algorithms_cli keywords &quot;Bank centralny podniósł stopy.&quot; --language pl
+python -m ai_platform.backend.ui_layer.cli.ai_algorithms_cli lcs ABCBDAB BDCABA</code></pre><p class="lbl">Output</p><pre class="out"><code>0.863	stopy
+0.771	centralny
+0.771	podniósł
+BCBA</code></pre></article><article class="card" aria-labelledby="rest-api"><h3 id="rest-api">REST API</h3><p>(FastAPI, interactive docs at <code>/docs</code>)</p><p class="lbl">Code</p><pre><code>python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800 &amp;
+curl -s -X POST localhost:8800/keywords -H &#x27;Content-Type: application/json&#x27; \
+     -d &#x27;{&quot;text&quot;: &quot;Bank centralny podniósł stopy.&quot;, &quot;language&quot;: &quot;pl&quot;}&#x27;</code></pre><p class="lbl">Output</p><pre class="out"><code>{&quot;method&quot;:&quot;yake&quot;,&quot;keywords&quot;:[{&quot;keyword&quot;:&quot;Bank centralny&quot;,&quot;score&quot;:0.9529},{&quot;keyword&quot;:&quot;podniósł stopy&quot;,&quot;score&quot;:0.9529}, ...</code></pre><p>With <code>AIP_REST_API_KEY</code> set, every request needs the header <code>X-API-Key</code>.</p><figure><img src="assets/rest_docs.png" alt="Interactive FastAPI documentation listing POST endpoints ocr, translate, zero-shot, keywords, analyze, kg-query, greedy, knapsack and lcs" loading="lazy"><figcaption>REST API, page /docs</figcaption></figure></article><article class="card" aria-labelledby="mcp-server"><h3 id="mcp-server">MCP server</h3><p>(FastMCP over stdio), here called with the official <code>mcp</code> client:</p><p class="lbl">Code</p><pre><code>import asyncio, sys
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def main():
+    params = StdioServerParameters(command=sys.executable, args=[
+        &quot;-m&quot;, &quot;ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server&quot;])
+    async with stdio_client(params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            tools = await session.list_tools()
+            print(len(tools.tools), &quot;tools, e.g.&quot;, [t.name for t in tools.tools][:4])
+asyncio.run(main())</code></pre><p class="lbl">Output</p><pre class="out"><code>17 tools, e.g. [&#x27;ocr&#x27;, &#x27;translate&#x27;, &#x27;zero_shot&#x27;, &#x27;keywords&#x27;]</code></pre></article><article class="card" aria-labelledby="streamlit-app"><h3 id="streamlit-app">Streamlit app</h3><p class="lbl">Code</p><pre><code>streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py</code></pre><p>Checked by starting it headless and reading <code>/_stcore/health</code>, which answered <code>ok</code>; the pages themselves were not clicked through.</p><figure><img src="assets/st_ocr.png" alt="Streamlit app start page with the sidebar listing the pages OCR, Translation, Zero-shot, Keywords, Linguistic analysis, PII, Documents and Charts" loading="lazy"><figcaption>Streamlit app, start page</figcaption></figure></article></section><section aria-labelledby="reports"><h2 id="reports">Reports</h2><p>Existing HTML reports of the repository, as screenshots.</p><figure><img src="assets/report_verified.png" alt="Verification matrix: a table of areas, items, status colours, dates and evidence" loading="lazy"><figcaption>Verification matrix (what was run live and what only with fakes)</figcaption></figure><figure><img src="assets/report_zero_shot.png" alt="Zero-shot benchmark table: six methods with accuracy, seconds per sentence, model size and wrong cases" loading="lazy"><figcaption>Zero-shot methods on 20 Polish sentences</figcaption></figure><figure><img src="assets/report_tool_calling.png" alt="Tool-calling benchmark tables per model and per framework" loading="lazy"><figcaption>Tool calling, harder cases</figcaption></figure></section></div>
+<footer><p>Source, installation and the verification matrix: <a href="https://github.com/neuroanimal/ai_platform">https://github.com/neuroanimal/ai_platform</a>. Scenario sources are in <code>scripts/readme_scenarios/</code>.</p></footer></main></body></html>
