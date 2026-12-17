@@ -1,0 +1,18 @@
+{
+ "files": [
+  "ai_algorithms/__init__.py",
+  "ai_algorithms/_optional.py",
+  "ai_algorithms/algorithms/__init__.py",
+  "ai_algorithms/algorithms/dynamic_programming.py",
+  "ai_algorithms/algorithms/greedy.py",
+  "ai_algorithms/evolutionary/__init__.py",
+  "ai_algorithms/evolutionary/genetic.py",
+  "ai_algorithms/knowledge/__init__.py",
+  "ai_algorithms/knowledge/knowledge_base.py",
+  "ai_algorithms/supervised/__init__.py",
+  "ai_algorithms/supervised/rvm.py",
+  "ai_algorithms/text/__init__.py",
+  "ai_algorithms/text/corpora.py",
+  "ai_algorithms/text/text_mining.py"
+ ]
+}

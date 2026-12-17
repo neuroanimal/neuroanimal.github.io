@@ -1,0 +1,6 @@
+These Python files are copied UNMODIFIED from
+https://github.com/neuroanimal/ai_platform (code/backend/service_layer/ai_algorithms)
+and are licensed under the GNU Lesser General Public License v2.1 (see LICENSE in this folder).
+The __init__.py files of ai_algorithms, knowledge, supervised and text are empty stubs written
+for this demo; the originals import libraries that are not available in the browser.
+Source of the page: scripts/interactive_demo/index.html, built by scripts/build_interactive_demo.py.
