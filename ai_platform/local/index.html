@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Platform - local demo (heavy features)</title>
+<meta name="description" content="Run the AI Platform REST API and Streamlit app on your own machine with one command: OCR, translation, zero-shot, keywords, PII, documents, charts.">
+<style>
+:root{--bg:#0f1216;--fg:#e8eaed;--muted:#a9b2bc;--accent:#7cc4ff;--card:rgba(255,255,255,.045);--code:#161b22;--line:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#1d2127;--muted:#4f5862;--accent:#0b5cad;--card:#fff;--code:#eef1f5;--line:rgba(0,0,0,.14)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem}a{color:var(--accent)}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1.1rem 0}
+pre{background:var(--code);padding:.7rem;border-radius:6px;overflow:auto}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+img{max-width:100%;border:1px solid var(--line);border-radius:6px}
+</style></head><body><main>
+<p><a href="../">Demo page</a> &middot; <a href="../interactive/">Browser demo (Pyodide)</a></p>
+<h1>Local demo for the heavy features</h1>
+<p class="muted">The browser demo cannot run OCR, translation or the language models. This one runs the real REST API and the Streamlit app on your machine, bound to 127.0.0.1 only, with demo inputs ready.</p>
+<div class="card"><h2>Run it (one command)</h2>
+<pre>git clone https://github.com/neuroanimal/ai_platform.git &amp;&amp; cd ai_platform
+pip install -e ".[all]"            # or the extras you need
+scripts/demo_local.sh</pre>
+<p>It writes the sample files to <code>/tmp/aip_demo_local</code>, starts both servers, prints the URLs and stops both on Ctrl+C. Settings: <code>PYTHON</code>, <code>API_PORT</code> (8800), <code>UI_PORT</code> (8501), <code>DEMO_DIR</code>.</p>
+<pre>REST API (docs):  http://127.0.0.1:8800/docs
+Streamlit app:    http://127.0.0.1:8501</pre>
+<p class="muted">Local use only, no authentication. Needs the <code>tesseract</code> program for OCR. Translation, zero-shot and similar pages download their model from Hugging Face on first use (hundreds of MB), so that first call is slow and uses data.</p></div>
+<div class="card"><h2>Demo inputs</h2>
+<table><tr><th>File</th><th>Use it for</th></tr>
+<tr><td><code>ocr_sample.png</code></td><td>OCR page, or <code>curl -F image=@ocr_sample.png :8800/ocr</code> (returns "Hello OCR 2026")</td></tr>
+<tr><td><code>sample_pl.txt</code>, <code>sample_en.txt</code></td><td>Translation, zero-shot, keywords, linguistic analysis</td></tr>
+<tr><td><code>sample_pii.txt</code></td><td>PII page (name, PESEL, e-mail, phone)</td></tr>
+<tr><td><code>sample.html</code></td><td>Documents page (converted to Markdown)</td></tr></table></div>
+<div class="card"><h2>What each Streamlit page does</h2>
+<table><tr><th>Page</th><th>What you do</th><th>Needs</th></tr>
+<tr><td>OCR</td><td>Upload an image, get its text and word boxes (Tesseract, TrOCR for handwriting)</td><td>tesseract</td></tr>
+<tr><td>Translation</td><td>Type text, pick the language pair</td><td>Marian model per pair</td></tr>
+<tr><td>Zero-shot</td><td>Give text and labels, get the best label</td><td>MiniLM model</td></tr>
+<tr><td>Keywords</td><td>Keywords of a text (YAKE, no model)</td><td>nothing</td></tr>
+<tr><td>Linguistic analysis</td><td>Tokens, lemmas, parts of speech, entities</td><td>spaCy model</td></tr>
+<tr><td>PII</td><td>Detect or anonymise personal data, with Polish recognizers</td><td>Presidio</td></tr>
+<tr><td>Documents</td><td>Upload PDF, DOCX, XLSX, PPTX or HTML, get Markdown</td><td>MarkItDown</td></tr>
+<tr><td>Charts</td><td>Draw a chart with Altair, Matplotlib, Seaborn, Plotly or Bokeh</td><td>the chart library</td></tr></table>
+<p>The REST API offers the same operations as <code>POST /ocr</code>, <code>/translate</code>, <code>/zero-shot</code>, <code>/keywords</code>, <code>/pii</code>, <code>/documents</code> and more; <code>/docs</code> lets you try each one.</p></div>
+<div class="card"><h2>Screenshots</h2>
+<p><img src="../assets/st_ocr.png" alt="Streamlit OCR page"></p>
+<p><img src="../assets/rest_docs.png" alt="REST API interactive docs"></p></div>
+</main></body></html>
